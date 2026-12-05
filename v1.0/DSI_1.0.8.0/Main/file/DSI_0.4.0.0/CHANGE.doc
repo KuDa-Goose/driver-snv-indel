@@ -1,0 +1,48 @@
+=======
+Changes
+=======
+
+
+
+=============================================================================
+
+ ###      ###    ########       ##     ##        ########        ########
+  ##     ##     ##      ##      ##     ##       ##      ##      ##      ##
+   ##   ##      ##      ##      #########       ##      ##      ##      ##
+    ## ##       ##      ##             ##       ##      ##      ##      ##
+     ##          ########   ##         ##   ##   ########   ##   ########
+
+=============================================================================
+Noteworthy changes in release 0.4.0.0 (February 26, 2018)
+--------------------------------------------------
+ * To increase the accuracy of variant calling, we add the varscan 
+   pileup2indel step to indels-calling part. Details are shown below:
+
+     java -jar VarScan.v2.3.8.jar pileup2indel \
+         input.mpileup \
+         --min-coverage 50 \
+         --min-reads2 5 \
+         --min-avg-qual $qualAvg \
+         -min-var-freq 0 \
+         --min-freq-for-hom 0.00001 \
+         --p-value 0.8 \
+         --strand-filter 2 \
+         --output-vcf 1 > output_pileup.indel.vcf
+
+
+ * The file format of indel_input.txt was changed. Details are shown below:
+
+     old format:
+       7        140453133       140453136       TTCA    T       .       .       .       .       .       BRAF_V600-K601>E        .
+       7        55242464        55242479        AGGAATTAAGAGAAGC        A       .       .       .       .       .       EGFR_E746-A750del(1)    .
+       7        55242465        55242480        GGAATTAAGAGAAGCA        G       .       .       .       .       .       EGFR_E746-A750del(2)    .
+       7        55242465        55242483        GGAATTAAGAGAAGCAACA     G       .       .       .       .       .       EGFR_E746-T751delELREAT .
+
+     current format:
+       7        140453133       140453136       T       -TCA    .       .       .       .       .       BRAF_V600-K601>E        .
+       7        55242464        55242479        A       -GGAATTAAGAGAAGC        .       .       .       .       .       EGFR_E746-A750del(1)    .
+       7        55242465        55242480        G       -GAATTAAGAGAAGCA        .       .       .       .       .       EGFR_E746-A750del(2)    .
+       7        55242465        55242483        G       -GAATTAAGAGAAGCAACA     .       .       .       .       .       EGFR_E746-T751delELREAT .
+
+
+ * The path of latex software was changed.
